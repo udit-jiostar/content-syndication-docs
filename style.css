@@ -5,16 +5,16 @@
 html{scroll-padding-top:4.5rem;font-size:clamp(17px,8px + .625vw,26px)}
 body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
 .band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
-.band>*{max-width:69rem;margin-inline:auto}
+.band>*{max-width:60rem;margin-inline:auto}
 .plane{background:var(--plane)}
 h1,h2,h3{line-height:1.12;font-weight:600;text-wrap:balance}
 h1{font-size:clamp(34px,4.6vw,3.1rem);margin-block:0 16px}
 h2{font-size:clamp(27px,3vw,2.15rem);margin-block:0 14px}
 h3{font-size:1.18rem;margin:0 0 6px}
-p{margin-block:0 16px}.band>p,.band>ul{max-width:69rem;padding-right:max(0px,calc(min(100%,69rem) - 68ch))}
+p{margin-block:0 16px}.band>p:not(.note){font-size:1.1rem}
 a{color:inherit;text-underline-offset:3px}
 small,.note{font-size:.88rem;color:var(--soft)}
-nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:22px;overflow-x:auto;padding:0 max(5vw,16px,calc(50% - 34.5rem))}
+nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:22px;overflow-x:auto;padding:0 max(5vw,16px,calc(50% - 30rem))}
 nav a{flex:none;font-size:.9rem;text-decoration:none;padding:12px 0}nav a:hover{text-decoration:underline}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 /* one show, many screens */
