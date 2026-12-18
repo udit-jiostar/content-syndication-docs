@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How the syndication system works</title>
+<meta name="description" content="A top-down, beginner's explanation of how a content syndication system keeps partners up to date.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css?v=4">
+</head>
+<body>
+<aside id="side"><noscript><a href="index.html">Course home</a></noscript></aside>
+<script src="nav.js?v=2"></script>
+
+<main>
+<header class="band plane">
+<h1>The system keeps every partner’s catalogue up to date</h1>
+<p>A catalogue is the list of what there is to watch, with titles, descriptions, artwork and availability. When something changes on our side, partners need to know. This page explains how that happens, with no code.</p>
+</header>
+
+<section class="band" id="problem">
+<h2>Start with the problem</h2>
+<p>Imagine a restaurant listed on three delivery apps. The chef renames a dish. Someone now has to update three menus, and each app wants the menu filled in differently.</p>
+<p>A streaming service has the same problem with thousands of titles that change all the time. The system does the updating, so nobody has to do it by hand.</p>
+<div class="cols">
+<div><h3>The restaurant</h3><p>Our team, editing shows, films and matches.</p></div>
+<div><h3>The menu</h3><p>The catalogue. It describes the food but isn’t the food, just as this catalogue describes videos but doesn’t contain them.</p></div>
+<div><h3>The delivery apps</h3><p>The partners. Each one shows our titles to its own users.</p></div>
+</div>
+</section>
+
+<section class="band plane" id="picture">
+<h2>The whole system in one picture</h2>
+<div class="flow">
+<div><h3>Editors</h3><p>Change a title, picture or date in the content management system (CMS), the tool where content details are edited.</p></div>
+<div class="main"><h3>Syndication system</h3><p>Notices the change and prepares it for each partner.</p></div>
+<div><h3>Partners</h3><p>Receive a catalogue in the format they asked for.</p></div>
+</div>
+<p style="margin-top:28px">If you remember one thing, remember this: <strong>changes come in on one side, and updated catalogues go out on the other.</strong></p>
+</section>
+
+<section class="band" id="jobs">
+<h2>Open the box: four jobs</h2>
+<ol class="steps four">
+<li><b>Listen</b>Hear about changes made in the CMS.</li>
+<li><b>Remember</b>Save the newest version of each title in our own database.</li>
+<li><b>Translate</b>Rewrite the change in each partner’s format.</li>
+<li><b>Merge</b>Put the change into that partner’s full catalogue file.</li>
+</ol>
+<p style="margin-top:28px">The first two jobs are the same for everyone. The last two depend on the partner. Follow one fix through all four first, then read about each job below.</p>
+</section>
+
+<section class="band plane" id="follow">
+<h2>Follow one small fix</h2>
+<p>An editor notices a spelling mistake: “Monsoon Expres” should be “Monsoon Express”. Press Next and watch where the correct title appears.</p>
+<div class="pick"><button type="button" id="back">Back</button><button type="button" id="next">Next</button></div>
+<div aria-live="polite"><h3 id="s-title"></h3><p id="s-text"></p></div>
+<ul class="places" id="places"></ul>
+<p class="note" style="margin-top:16px">The show and the mistake are invented. The order of the steps follows the real system.</p>
+</section>
+
+<section class="band" id="listen">
+<h2>Job 1: Listen</h2>
+<p>The CMS doesn’t call our system directly. It puts a message on a shared stream, and our system reads each message as it arrives. Think of a noticeboard: one team pins a note, and other teams read it when they are ready. The tool that runs this stream is called <strong>Kafka</strong>.</p>
+<p>A message says which title changed and carries its details. The system then asks three questions before accepting it:</p>
+<div class="wrap"><table class="stack">
+<thead><tr><th>Question</th><th>Example</th><th>If the answer is no</th></tr></thead>
+<tbody>
+<tr><th>Is it for a market we cover?</th><td data-l="Example">A change for a country the system isn’t set up for</td><td data-l="If no">Ignore it</td></tr>
+<tr><th>If it is sport, is it a sport we handle?</th><td data-l="Example">A match in a sport that isn’t on our list</td><td data-l="If no">Ignore it</td></tr>
+<tr><th>Is it newer than what we have?</th><td data-l="Example">Monday’s edit arrives after Tuesday’s edit</td><td data-l="If no">Ignore it, or old details would replace new ones</td></tr>
+</tbody></table></div>
+<p style="margin-top:24px"><strong>What comes out:</strong> a change worth keeping.</p>
+</section>
+
+<section class="band plane" id="remember">
+<h2>Job 2: Remember</h2>
+<p>The accepted change is saved in our own database. It works like a contacts list on your phone. If the person is already there, you update their card. If not, you add a new one.</p>
+<div class="cols">
+<div><h3>The title is already there</h3><p>Update its record with the new details.</p></div>
+<div><h3>The title is new</h3><p>Create a record for it.</p></div>
+</div>
+<h3 style="margin-top:40px">One record for each market</h3>
+<p>The same show can differ from one market to another, so each market has its own record. Here is our invented show:</p>
+<div class="wrap"><table class="stack">
+<thead><tr><th>Show</th><th>Market</th><th>Title</th><th>Last changed</th></tr></thead>
+<tbody>
+<tr><th>Show 101</th><td data-l="Market">Market A</td><td data-l="Title">Monsoon Express</td><td data-l="Last changed">Today, 10:05</td></tr>
+<tr><th>Show 101</th><td data-l="Market">Market B</td><td data-l="Title">Monsoon Expres</td><td data-l="Last changed">Last week</td></tr>
+</tbody></table></div>
+<p style="margin-top:24px">The fix has reached Market A only. This is why “which market?” is a good first question when something looks wrong.</p>
+<p><strong>What comes out:</strong> an up-to-date record with the time it changed. The next job uses that time to find it.</p>
+</section>
+
+<section class="band" id="translate">
+<h2>Job 3: Translate</h2>
+<p>This job runs in regular rounds. Each round asks the database, “What changed recently?” and then does three things.</p>
+<h3 style="margin-top:28px">First, gather the family</h3>
+<p>If an episode changed, the system also picks up its season and show. If a match changed, it picks up the tournament. The partner then has everything it needs to place the title correctly.</p>
+<h3 style="margin-top:28px">Second, decide: send or remove?</h3>
+<div class="wrap"><table class="stack">
+<thead><tr><th>Situation</th><th>Decision</th></tr></thead>
+<tbody>
+<tr><th>The film is complete and available</th><td data-l="Decision">Send it</td></tr>
+<tr><th>The film has no age rating, or its length is missing</th><td data-l="Decision">Remove it from the partner’s catalogue</td></tr>
+<tr><th>The show isn’t allowed in any country</th><td data-l="Decision">Remove it from the partner’s catalogue</td></tr>
+</tbody></table></div>
+<p style="margin-top:24px">So one missing detail can make a title disappear from a partner, even though nobody deleted it.</p>
+<h3 style="margin-top:28px">Third, write it the partner’s way</h3>
+<p>Partners want the same facts written differently. Here is one episode for two invented partners:</p>
+<div class="wrap"><table class="stack">
+<thead><tr><th>Fact</th><th>Partner A wants</th><th>Partner B wants</th></tr></thead>
+<tbody>
+<tr><th>Title</th><td data-l="Partner A">Monsoon Express</td><td data-l="Partner B">Monsoon Express: Episode 1</td></tr>
+<tr><th>Length</th><td data-l="Partner A">45 minutes</td><td data-l="Partner B">2700 seconds</td></tr>
+<tr><th>Language</th><td data-l="Partner A">Hindi</td><td data-l="Partner B">hi</td></tr>
+<tr><th>Release date</th><td data-l="Partner A">10 January 2027</td><td data-l="Partner B">2027-01-10</td></tr>
+</tbody></table></div>
+<p style="margin-top:24px">The part that translates for one partner is called an <strong>adapter</strong>. It works like a travel plug: the electricity is the same, but each country needs its own plug shape. To add a partner, the team mainly builds a new adapter and keeps the rest.</p>
+<p><strong>What comes out:</strong> a small update file, plus a message that says “please apply this”.</p>
+</section>
+
+<section class="band plane" id="merge">
+<h2>Job 4: Merge</h2>
+<p>The partner’s catalogue is one or more large files listing all our titles. This job opens the right file, applies the small updates and saves it again. It is like editing a shared shopping list: you change a line or two and leave the rest alone.</p>
+<div class="wrap"><table class="stack">
+<thead><tr><th>The update says</th><th>Is the title in the file?</th><th>What happens</th></tr></thead>
+<tbody>
+<tr><th>Send</th><td data-l="In the file">Yes</td><td data-l="What happens">Replace the old entry with the new one</td></tr>
+<tr><th>Send</th><td data-l="In the file">No</td><td data-l="What happens">Add it</td></tr>
+<tr><th>Remove</th><td data-l="In the file">Yes</td><td data-l="What happens">Take it out</td></tr>
+<tr><th>Remove</th><td data-l="In the file">No</td><td data-l="What happens">Nothing to do</td></tr>
+</tbody></table></div>
+<h3 style="margin-top:40px">Two details that keep the file correct</h3>
+<div class="cols">
+<div><h3>Updates are applied in order</h3><p>If several updates for the same file are waiting, the oldest goes first, so the newest one wins.</p></div>
+<div><h3>The file is tidied before saving</h3><p>For example, the total number of titles is recounted. For some partners, entries whose parent is missing, such as an episode without its show, are removed.</p></div>
+</div>
+<p style="margin-top:28px"><strong>What comes out:</strong> a complete, updated catalogue file, ready for the partner.</p>
+</section>
+
+<section class="band" id="why">
+<h2>Why is it built this way?</h2>
+<details open><summary>Why keep our own copy of every title?</summary><p>So the system can look up a title whenever it needs to, without asking the CMS each time.</p></details>
+<details><summary>Why send only what changed?</summary><p>A full catalogue can be huge. Fixing one title shouldn’t mean preparing every title again.</p></details>
+<details><summary>Why does a fix take time to appear?</summary><p>The system collects changes and handles them in regular rounds, like a bus that leaves on a timetable. A change waits for the next bus. After that, the partner needs time to load it too.</p></details>
+<details><summary>What if a change arrives just as a round starts?</summary><p>Each round looks back a little further than the gap between rounds. Some changes are seen twice, which is safer than missing one.</p></details>
+<details><summary>Why are related titles updated together?</summary><p>An episode belongs to a season, and a season belongs to a show. A partner can’t place an episode correctly if it doesn’t know the show.</p></details>
+<p class="note" style="margin-top:20px">These reasons are our reading of how the system behaves. The team that built it may add to them.</p>
+</section>
+
+<section class="band plane" id="check">
+<h2>Check yourself</h2>
+<details><summary>Does the catalogue contain the video?</summary><p>No. It describes the video, as a menu describes a dish.</p></details>
+<details><summary>A title is correct in the CMS but wrong in the partner’s app. Where could the problem be?</summary><p>Follow the path in order. Did our copy change? Did the next round run? Is the catalogue file correct? If the file is correct, the partner may not have loaded it yet.</p></details>
+<details><summary>A film vanished from a partner’s app, but nobody deleted it. What would you check first?</summary><p>Its details. A missing age rating or length is enough for the system to remove it. Also check that it is still available in that market.</p></details>
+<details><summary>Two edits to one title arrive in the wrong order. Which one is kept?</summary><p>The newer edit. Listen compares the times and ignores a message that is older than our copy.</p></details>
+<details><summary>A new partner wants a new format. Which of the four jobs change?</summary><p>Translate and Merge. Listen and Remember stay the same.</p></details>
+</section>
+
+<section class="band" id="next-up">
+<h2>The code comes last</h2>
+<p>Once this picture feels familiar, we’ll match each of the four jobs to the code that does it. That part isn’t written yet.</p>
+</section>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const names=["CMS","Our copy","Catalogue file","Partner’s app"];
+// [heading, explanation, how many places have the correct title]
+const steps=[
+["Before the fix","The mistake is everywhere, because every place got its title from the one before it.",0],
+["1. The editor fixes it","The title is now correct in the CMS. Nothing else has changed yet.",1],
+["2. Listen and remember","A message says this title changed. The system saves the new version in its own database.",2],
+["3. Translate","The next round starts and finds the change. The adapter writes a small update in the partner’s format. The catalogue file is still the old one.",2],
+["4. Merge","The small update goes into the partner’s full catalogue file. Every other title stays as it was.",3],
+["5. The partner loads it","The partner reads the new file and updates its app. Now viewers see the correct title.",4]];
+let at=0;
+const draw=()=>{
+ const [title,text,done]=steps[at];
+ $("s-title").textContent=title;$("s-text").textContent=text;
+ $("places").innerHTML=names.map((n,i)=>`<li class="${i<done?"ok":""}"><b>${n}</b>${i<done?"Monsoon Express":"Monsoon Expres"}<small>${i<done?"Correct":"Old spelling"}</small></li>`).join("");
+ $("back").disabled=at===0;
+ $("next").textContent=at===steps.length-1?"Start again":"Next";
+};
+$("next").onclick=()=>{at=(at+1)%steps.length;draw()};
+$("back").onclick=()=>{if(at)at--;if(!at)$("next").focus();draw()};
+draw();
+}
+</script>
+</body>
+</html>

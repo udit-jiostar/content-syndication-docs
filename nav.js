@@ -13,7 +13,18 @@ const chapters = [
     ["words", "Glossary"],
     ["check", "Check yourself"],
     ["sources", "Sources"]] },
-  { title: "2. The repo" },
+  { title: "2. How the system works", file: "repo.html", sections: [
+    ["problem", "The problem"],
+    ["picture", "The big picture"],
+    ["jobs", "Four jobs"],
+    ["follow", "Follow one fix"],
+    ["listen", "Job 1: Listen"],
+    ["remember", "Job 2: Remember"],
+    ["translate", "Job 3: Translate"],
+    ["merge", "Job 4: Merge"],
+    ["why", "Why it is built so"],
+    ["check", "Check yourself"],
+    ["next-up", "The code"]] },
   { title: "Internal links", file: "index.html#links" }
 ];
 // GitHub Pages also serves pages without ".html"
