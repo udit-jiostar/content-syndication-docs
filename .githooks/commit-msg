@@ -1,0 +1,6 @@
+#!/bin/sh
+# Rejects commit messages that contain co-author or AI attribution lines.
+if grep -inE '^[[:space:]]*co-authored-by[[:space:]]*:|generated (with|by) .*(claude|codex|chatgpt|copilot|gemini|cursor)' "$1" >&2; then
+  echo "Commit rejected: remove the co-author or AI attribution lines above." >&2
+  exit 1
+fi
