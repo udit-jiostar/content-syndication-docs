@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Content syndication basics</title>
+<meta name="description" content="A beginner's guide to content syndication, with JioHotstar's international expansion as the worked example.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#17505c"/><stop offset="1" stop-color="#5fa19a"/></linearGradient>
+<linearGradient id="eve" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d3f72"/><stop offset="1" stop-color="#6d9cc4"/></linearGradient>
+</defs>
+<symbol id="drama" viewBox="0 0 320 180">
+<rect width="320" height="180" fill="url(#sky)"/>
+<path d="M0 108Q50 52 108 92T220 74T320 96V180H0Z" fill="#397a78"/>
+<path d="M0 132Q70 96 150 122T320 112V180H0Z" fill="#1f5552"/>
+<path d="M0 148H320V180H0Z" fill="#12312f"/>
+<path d="M40 148V166M90 148V166M140 148V166M190 148V166M240 148V166M290 148V166" stroke="#0a1f1e" stroke-width="9"/>
+<path d="M0 104H232Q272 106 282 142H0Z" fill="#d8442c"/><path d="M0 130H278L282 142H0Z" fill="#9c2a1a"/>
+<path d="M0 104H232L240 107H0Z" fill="#f58a70"/>
+<path d="M12 112h30v13H12zM54 112h30v13H54zM96 112h30v13H96zM138 112h30v13h-30zM180 112h30v13h-30zM226 111h14q14 3 21 14h-35z" fill="#ffe9a8"/>
+<path d="M30 10l-9 26M84 34l-9 26M132 8l-9 26M190 30l-9 26M246 12l-9 26M300 40l-9 26M60 70l-7 20M222 66l-7 20" stroke="#d5ece8" stroke-width="2" opacity=".7"/>
+<text x="18" y="52" font-family="Hanken Grotesk,system-ui,sans-serif" font-weight="600" font-size="27" fill="#fff">Monsoon Express</text>
+</symbol>
+<symbol id="sport" viewBox="0 0 320 180">
+<rect width="320" height="180" fill="url(#eve)"/>
+<path d="M0 84Q160 48 320 84V120H0Z" fill="#23344f"/><path d="M0 104Q160 84 320 104V180H0Z" fill="#3f8a45"/>
+<path d="M136 98H184L226 180H94Z" fill="#d9bd85"/>
+<path d="M145 100V156M160 100V156M175 100V156" stroke="#fff3d6" stroke-width="6"/><path d="M142 98H178" stroke="#b5894a" stroke-width="5"/>
+<circle cx="214" cy="92" r="11" fill="#c22d22"/><path d="M207 84Q215 92 211 102" stroke="#fff" stroke-width="2" fill="none"/>
+<path d="M28 84V18M292 84V18" stroke="#c9d6e6" stroke-width="5"/><path d="M12 10h32v16H12zM276 10h32v16h-32z" fill="#fffbe0"/>
+<text x="62" y="44" font-family="Hanken Grotesk,system-ui,sans-serif" font-weight="600" font-size="27" fill="#fff">Live cricket</text>
+</symbol>
+</svg>
+
+<nav aria-label="Sections">
+<a href="#what">What it is</a><a href="#where">Where it is used</a><a href="#jiohotstar">JioHotstar</a><a href="#rights">Rights</a><a href="#package">What gets sent</a><a href="#words">Glossary</a><a href="#check">Check yourself</a><a href="#sources">Sources</a>
+</nav>
+
+<main>
+<header class="band plane">
+<h1>Content syndication: make a show once, offer it in many places</h1>
+<p>Syndication means letting other platforms show content you own or control, under agreed terms. The show stays the same. The place where people watch it changes.</p>
+<div class="stage">
+<div class="master">
+<div class="pick" role="group" aria-label="Choose the content">
+<button type="button" id="b-drama" aria-pressed="true">Drama series</button><button type="button" id="b-sport" aria-pressed="false">Live cricket</button>
+</div>
+<svg class="poster" role="img" aria-label="Poster of the selected content"><use id="big" href="#drama"/></svg>
+<p class="note" style="margin:12px 0 0">Choose live cricket to see how the routes change. “Monsoon Express” is an invented show. The platforms and routes are real, as of December 2026.</p>
+</div>
+<ul class="doors" id="doors" aria-live="polite">
+<li><div class="tv">India</div><div><b>India</b><span>JioHotstar’s own app</span></div></li>
+<li><div class="tv">UK</div><div><b>UK, Canada, Singapore</b><span>JioHotstar’s own app</span></div></li>
+<li><div class="tv">MENA</div><div><b>Middle East and North Africa</b><span>A JioHotstar hub inside Starzplay</span></div></li>
+<li><div class="tv">Nepal</div><div><b>Nepal</b><span>A JioHotstar section inside DGO</span></div></li>
+<li><div class="tv">US</div><div><b>United States</b><span>Hotstar titles on Hulu; no JioHotstar app</span></div></li>
+</ul>
+</div>
+</header>
+
+<section class="band" id="what">
+<h2>Think of a newspaper comic strip</h2>
+<p>A cartoonist draws one strip. Hundreds of newspapers print it on the same morning. The cartoonist doesn’t run those newspapers, and the newspapers don’t own the cartoon. Each paper gets permission to print it, and the cartoonist gets paid.</p>
+<p>Video works the same way, with three roles:</p>
+<div class="cols">
+<div><h3>Content owner</h3><p>Owns the show or holds the right to pass it on. In the comic example, this is the cartoonist.</p></div>
+<div><h3>Partner</h3><p>Already has viewers, an app and a way to collect payment. This is the newspaper.</p></div>
+<div><h3>Viewer</h3><p>Watches on the partner’s platform, and may never deal with the owner directly. This is the reader.</p></div>
+</div>
+<h3 style="margin-top:44px">Four words that get mixed up</h3>
+<div class="wrap"><table class="stack">
+<thead><tr><th>Word</th><th>Meaning</th><th>Example</th></tr></thead>
+<tbody>
+<tr><th>Licensing</th><td>The legal permission to use content</td><td data-l="Example">A contract lets a platform show a series for one year</td></tr>
+<tr><th>Syndication</th><td>Supplying the same content to other platforms under that permission</td><td data-l="Example">The series goes to partners in three countries</td></tr>
+<tr><th>Distribution</th><td>Every way content reaches viewers, including your own app</td><td data-l="Example">Own app, partner apps, TV channels and cinemas</td></tr>
+<tr><th>Aggregation</th><td>The partner’s side: collecting many sources in one place</td><td data-l="Example">One app carries several streaming brands</td></tr>
+</tbody></table></div>
+<p class="note" style="margin-top:14px">Teams use these words loosely. A branded hub inside another app may be called syndication, partner distribution or a channel deal.</p>
+</section>
+
+<section class="band plane" id="where">
+<h2>You already see syndication every day</h2>
+<div class="cols">
+<div><h3>News</h3><p>A news agency such as Reuters or PTI writes one report, and many newspapers and sites publish it.</p></div>
+<div><h3>Television</h3><p>A finished series is sold to other channels, which show the reruns.</p></div>
+<div><h3>Streaming</h3><p>A streaming service offers its library as a hub inside a bigger platform.</p></div>
+<div><h3>Podcasts</h3><p>A host publishes one feed. Many podcast apps read that feed and list each new episode.</p></div>
+<div><h3>Free ad-supported channels</h3><p>An owner packages old shows as a channel and supplies it to several smart TV platforms.</p></div>
+<div><h3>Online shopping</h3><p>A brand sends the same photos and product details to every shop that sells the item.</p></div>
+</div>
+</section>
+
+<section class="band" id="jiohotstar">
+<h2>JioHotstar goes abroad in two ways</h2>
+<p>JioHotstar is the streaming service of JioStar, a joint venture between Reliance and Disney. It was formed by merging JioCinema and Disney+ Hotstar in India in February 2025. In some countries it runs its own app. In others it appears inside a local platform.</p>
+<div class="wrap"><table class="stack">
+<thead><tr><th></th><th>Own app</th><th>Inside a partner</th></tr></thead>
+<tbody>
+<tr><th>Where</th><td data-l="Own app">India, UK, Canada, Singapore</td><td data-l="Inside a partner">Middle East and North Africa (Starzplay), Nepal (DGO)</td></tr>
+<tr><th>Viewer opens</th><td data-l="Own app">JioHotstar</td><td data-l="Inside a partner">Starzplay or DGO, then the JioHotstar section</td></tr>
+<tr><th>Viewer pays</th><td data-l="Own app">JioHotstar</td><td data-l="Inside a partner">The partner, through its own plans</td></tr>
+<tr><th>Main gain</th><td data-l="Own app">Control of the product, pricing and viewer relationship</td><td data-l="Inside a partner">Local audience, billing and brand from day one</td></tr>
+<tr><th>Main cost</th><td data-l="Own app">Marketing, payments and support in each country</td><td data-l="Inside a partner">Less control, shared revenue and a system to integrate with</td></tr>
+</tbody></table></div>
+<p class="note" style="margin-top:14px">The first three rows come from public reports. The gains and costs are general industry reasoning, not JioStar’s stated strategy.</p>
+<h3 style="margin-top:40px">How it got here</h3>
+<dl>
+<dt>2021</dt><dd>Hotstar’s separate US service closes. Its content moves to Hulu and ESPN+.</dd>
+<dt>November 2024</dt><dd>Reliance and Disney combine their Indian media businesses as JioStar.</dd>
+<dt>14 February 2025</dt><dd>JioCinema and Disney+ Hotstar merge into JioHotstar in India.</dd>
+<dt>Early September 2026</dt><dd>JioHotstar replaces Hotstar in the UK, Canada and Singapore, with more than 160,000 hours of entertainment and no live sports. Sources give 1 or 2 September.</dd>
+<dt>6 October 2026</dt><dd>A JioHotstar hub opens inside Starzplay for the Middle East and North Africa. New originals are due to arrive there at the same time as in India.</dd>
+<dt>18 October 2026</dt><dd>A JioHotstar section opens inside DGO, the streaming app from Dish Home in Nepal.</dd>
+</dl>
+</section>
+
+<section class="band plane" id="rights">
+<h2>Rights decide who can watch what</h2>
+<p>Having the video file is not enough. Streaming rights are usually agreed for particular countries and dates. This is why live sports were missing from the UK, Canada and Singapore launch: existing deals already covered them.</p>
+<p>Try it with this sample contract: <strong>“Monsoon Express” may be shown by one partner in the UAE and Saudi Arabia, from 10 January 2027 to 9 January 2028, with Arabic subtitles.</strong></p>
+<div class="two">
+<div>
+<label>Viewer’s country<select id="country"><option>UAE</option><option>Saudi Arabia</option><option>Nepal</option></select></label>
+<label>Date<input type="date" id="date" value="2027-01-05"></label>
+<label class="tick"><input type="checkbox" id="subs" checked>Arabic subtitles delivered</label>
+</div>
+<div aria-live="polite">
+<p id="verdict">Not available</p>
+<ul id="checks"><li class="yes"><b>Pass</b> UAE is in the contract</li><li class="no"><b>Fail</b> The contract starts on 10 January 2027</li><li class="yes"><b>Pass</b> Arabic subtitles are ready</li></ul>
+</div>
+</div>
+<p class="note" style="margin-top:20px">Every check must pass. The contract is invented, and real ones carry more conditions.</p>
+</section>
+
+<section class="band" id="package">
+<h2>A syndicated show is a package, not just a video</h2>
+<div class="cols">
+<div><h3>Video and audio</h3><p>The episode in an agreed format, with a track for each language.</p></div>
+<div><h3>Subtitles</h3><p>A timed text file for each language.</p></div>
+<div><h3>Metadata</h3><p>Information about the show: title, summary, cast, genre, season and episode number.</p></div>
+<div><h3>Artwork</h3><p>Posters and thumbnails in each size the partner’s app needs.</p></div>
+<div><h3>Availability</h3><p>Where and when it may be shown. The industry calls this data “avails”.</p></div>
+<div><h3>Identifiers</h3><p>A stable ID, so both companies know they mean the same episode.</p></div>
+</div>
+</section>
+
+<section class="band plane">
+<h2>The usual journey from contract to screen</h2>
+<p>This is the general industry pattern, not a description of JioHotstar’s internal system.</p>
+<ol class="steps">
+<li><b>Agree</b>The contract sets titles, countries, dates and payment.</li>
+<li><b>Select</b>The system finds the titles the partner is allowed to have.</li>
+<li><b>Prepare</b>Files and metadata are converted to the partner’s format.</li>
+<li><b>Deliver</b>The package goes out by feed, API or file transfer.</li>
+<li><b>Publish</b>The partner checks it and puts it live on the start date.</li>
+<li><b>Update</b>Corrections, new episodes, removals and viewing reports follow.</li>
+</ol>
+<p style="margin-top:28px">For one show and one partner, people could do this by hand. With thousands of episodes, many partners and different rules for each country, it needs software. That is the job of a content syndication system.</p>
+</section>
+
+<section class="band" id="words">
+<h2>Words you will hear in meetings</h2>
+<dl>
+<dt>Territory</dt><dd>A country or region where content may be shown.</dd>
+<dt>Window</dt><dd>The start and end dates of that permission.</dd>
+<dt>Exclusive</dt><dd>Only one platform may show the content in that territory during the window.</dd>
+<dt>Avails</dt><dd>Short for availabilities: a list of which titles can be offered, where, when and on what terms.</dd>
+<dt>Metadata</dt><dd>Information about the content, rather than the content itself.</dd>
+<dt>Hub</dt><dd>A branded area for one service inside another company’s app.</dd>
+<dt>Ingestion</dt><dd>The partner receiving a package and loading it into its own system.</dd>
+<dt>Takedown</dt><dd>Removing content, for example when its window ends.</dd>
+<dt>OTT</dt><dd>“Over the top”: video delivered over the internet instead of cable or satellite.</dd>
+<dt>MRSS</dt><dd>Media RSS, a feed format that lists videos with their details and links.</dd>
+<dt>EIDR</dt><dd>A shared industry registry that gives films and shows unique IDs.</dd>
+</dl>
+</section>
+
+<section class="band plane" id="check">
+<h2>Check yourself</h2>
+<details><summary>A viewer in Dubai watches a JioHotstar original through Starzplay. Who is the partner?</summary><p>Starzplay. It runs the app and the plan the viewer pays for, while JioHotstar supplies the content.</p></details>
+<details><summary>JioHotstar streams a show in the UK on its own app. Is that syndication?</summary><p>Not in the usual sense. It is distribution through its own app, because no other platform is involved.</p></details>
+<details><summary>The files reached the partner on 5 January, but the window opens on 10 January. Can viewers watch it on 6 January?</summary><p>No. Delivering early gives the partner time to check the package, but the show must stay hidden until the window opens.</p></details>
+<h3 style="margin-top:40px">Questions to take to your team</h3>
+<ul>
+<li>Does our system send content to partners, receive it from them, or both?</li>
+<li>Do JioHotstar’s own international apps use it too, or only partners?</li>
+<li>Where are rights and windows stored, and which system has the final say?</li>
+<li>How does each partner receive content: feed, API or file transfer?</li>
+<li>What happens when a window ends or a title must come down urgently?</li>
+</ul>
+</section>
+
+<section class="band" id="sources">
+<h2>Sources</h2>
+<p>Checked on 18 December 2026. Partner deals and launch countries change often, so check the date before relying on them.</p>
+<ul>
+<li><a href="https://www.medianama.com/2026/09/223-jiohotstar-uk-canada-singapore/">MediaNama: UK, Canada and Singapore launch without sports</a></li>
+<li><a href="https://variety.com/2026/tv/news/jiohotstar-middle-east-north-africa-starzplay-1236899958/">Variety: JioHotstar enters the Middle East and North Africa</a></li>
+<li><a href="https://thetechportal.com/2026/10/07/jiohotstar-expands-to-middle-east-with-starzplay-partnership/">The Tech Portal: Starzplay partnership</a></li>
+<li><a href="https://www.afaqs.com/news/media/jiohotstar-expands-to-nepal-with-dgo-partnership-12689800">afaqs!: Nepal launch with DGO</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Disney%2B_Hotstar">Wikipedia: Disney+ Hotstar history, merger and US closure</a></li>
+<li><a href="https://www.hulu.com/hub/home/collections/7290">Hulu: Hotstar collection</a></li>
+<li><a href="https://movielabs.com/md/avails/v2.3/Avails_v2.3.pdf">MovieLabs: Avails specification (PDF)</a></li>
+<li><a href="https://docs.frequency.com/en/content-delivery-guidelines/mrss-ingestion.html">Frequency: how a platform takes in MRSS feeds</a></li>
+</ul>
+</section>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const places=[
+["India","JioHotstar’s own app",1,"JioHotstar’s own app, for events where it holds the India rights"],
+["UK, Canada, Singapore","JioHotstar’s own app",0,"Not shown: the app launched without live sports"],
+["Middle East and North Africa","A JioHotstar hub inside Starzplay",0,"Not in the hub: Starzplay offers cricket under its own rights"],
+["Nepal","A JioHotstar section inside DGO",0,"Not part of the announced lineup"],
+["United States","Hotstar titles on Hulu; no JioHotstar app",0,"Not shown: JioHotstar has not launched here"]];
+const show=kind=>{
+ const sport=kind==="sport";
+ $("big").setAttribute("href","#"+kind);
+ $("b-drama").setAttribute("aria-pressed",!sport);$("b-sport").setAttribute("aria-pressed",sport);
+ $("doors").innerHTML=places.map(([name,route,live,why])=>{
+  const on=!sport||live;
+  return `<li class="${on?"":"off"}"><div class="tv">${on?`<svg class="poster" aria-hidden="true"><use href="#${kind}"/></svg>`:"Not shown"}</div><div><b>${name}</b><span>${sport?why:route}</span></div></li>`}).join("");
+};
+$("b-drama").onclick=()=>show("drama");$("b-sport").onclick=()=>show("sport");show("drama");
+
+const check=()=>{
+ const c=$("country").value,d=$("date").value;
+ const rows=[
+ c==="Nepal"?[0,"Nepal is not in the contract"]:[1,c+" is in the contract"],
+ !d?[0,"Choose a date"]:d<"2027-01-10"?[0,"The contract starts on 10 January 2027"]:d>"2028-01-09"?[0,"The contract ended on 9 January 2028"]:[1,"The date is inside the window"],
+ $("subs").checked?[1,"Arabic subtitles are ready"]:[0,"Arabic subtitles are missing"]];
+ $("verdict").textContent=rows.every(r=>r[0])?"Available to watch":"Not available";
+ $("checks").innerHTML=rows.map(([ok,t])=>`<li class="${ok?"yes":"no"}"><b>${ok?"Pass":"Fail"}</b> ${t}</li>`).join("");
+};
+for(const id of ["country","date","subs"])$(id).addEventListener("input",check);
+check();
+}
+</script>
+</body>
+</html>
