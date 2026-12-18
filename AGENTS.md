@@ -38,6 +38,7 @@ Never skip it with `--no-verify`.
 ## Site
 
 - Keep it simple: no framework, no build step, and no new folders until they are needed.
+- The left menu for every page lives in `nav.js`. Add each new chapter to the list there.
 - `style.css` is shared by all pages. When it changes, raise the version in each page's link, such as `style.css?v=3`, so browsers load the new one.
 - Check layout changes at phone width, 1470, 1920, 2560 and 3440 pixels, in light and dark mode.
 - Content should fill wide screens evenly and never sit shifted to the left.

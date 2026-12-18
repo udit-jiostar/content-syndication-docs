@@ -6,13 +6,11 @@ This plan is meant to change as we explore. Keep it short and current.
 
 | Topic | Status | Notes |
 |---|---|---|
-| Content syndication: what it is, why it exists, where it is used | First version live | `index.html` |
-| The repo | Not started | Waiting for confirmation that AI tools may read company code |
-| Confluence docs | Not started | The user will explore these later |
+| Content syndication: what it is, why it exists, where it is used | First version live | `content-syndication.html` |
+| The repo | Linked from the front page, chapter not started | Waiting for confirmation that AI tools may read company code |
 
 ## Coming later
 
-- A front page for the course
 - A page for our mistakes and what we learned from them
 
 ## Open questions
@@ -24,4 +22,6 @@ This plan is meant to change as we explore. Keep it short and current.
 
 - 2026-12-18: The site is plain HTML and CSS, hosted on GitHub Pages.
 - 2026-12-18: Claude and Codex share one set of rules, in `AGENTS.md`.
-- 2026-12-18: Structure stays flexible. We start with the three topics above.
+- 2026-12-18: `index.html` is the front page. Each topic gets its own page once it has content.
+- 2026-12-18: One left menu for all pages, kept in `nav.js`.
+- 2026-12-18: Structure stays flexible. Confluence is only a link for now, not a topic.
