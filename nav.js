@@ -47,6 +47,14 @@ const chapters = [
     ["why", "Why it is built so"],
     ["check", "Check yourself"],
     ["next-up", "The code"]] },
+  { title: "5. The system’s parts", file: "architecture.html", sections: [
+    ["diagram", "The diagram"],
+    ["steps", "The journey in words"],
+    ["inside", "One program, four parts"],
+    ["storage", "Where things are kept"],
+    ["doors", "Doors for people"],
+    ["extras", "Left out"],
+    ["check", "Check yourself"]] },
   { title: "Internal links", file: "index.html#links" }
 ];
 // GitHub Pages also serves pages without ".html"

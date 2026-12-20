@@ -106,3 +106,15 @@ pre{margin:0 0 24px;padding:14px 16px;border:1px solid var(--line);background:va
 code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}pre code{font-size:1em}
 .plane pre{background:var(--bg)}
 .xml .on,.xml .on *{background:var(--hot);color:#111}
+/* chapter on the system's parts: the diagram */
+.arch-wrap{margin-top:8px}.arch{display:block;width:100%;min-width:760px;height:auto;font-family:inherit}
+.arch .frame{fill:var(--plane);stroke:var(--line);stroke-width:2}.arch .frame-t{font-size:17px;font-weight:700;fill:var(--soft)}
+.arch .bx{cursor:pointer}.arch .bx rect{fill:var(--bg);stroke:var(--ink);stroke-width:2}
+.arch .bx .n{font-size:19px;font-weight:700;fill:var(--ink)}.arch .bx .s{font-size:15px;fill:var(--soft)}
+.arch .bx:hover rect,.arch .bx:focus-visible rect{stroke-width:4}.arch .bx:focus{outline:none}
+.arch .ln path{fill:none;stroke:var(--ink);stroke-width:2.5}.arch .ln .dash{stroke-dasharray:6 6}.arch .tip{fill:var(--ink)}
+.arch .ln circle{fill:var(--ink)}.arch .ln text{font-size:15px;font-weight:700;fill:var(--bg);text-anchor:middle}
+.arch.focus .bx:not(.on),.arch.focus .ln:not(.on){opacity:.22}
+.arch .bx.on rect{fill:var(--hot);stroke:#111}.arch .bx.on .n,.arch .bx.on .s{fill:#111}.arch .ln.on path{stroke-width:5}
+.said{min-height:6.5rem}
+ol.journey{padding-left:1.4em}ol.journey li{margin-bottom:12px}ol.journey b{display:block}

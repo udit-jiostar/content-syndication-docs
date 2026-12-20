@@ -9,7 +9,8 @@ This plan is meant to change as we explore. Keep it short and current.
 | Content syndication: what it is, why it exists, where it is used | First version live | `content-syndication.html` |
 | Kafka from zero | First version | `kafka.html`. For complete beginners; comes before the system chapter |
 | Other tools: database, XML, S3 | First version | `tools.html`. One short page, basics only |
-| How the system works (the repo) | First version live | `repo.html`. Concepts only, with a section on each of the four jobs; the code part comes last |
+| How the system works (the repo) | First version live | `repo.html`. Concepts only, with a section on each of the four jobs |
+| The system’s parts | First version | `architecture.html`. Diagram of the real parts and the 11 steps; the code part comes after it |
 
 ## Coming later
 

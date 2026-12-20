@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The system’s parts</title>
+<meta name="description" content="A diagram of the content syndication system's parts and how a change moves between them, explained for beginners.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css?v=7">
+</head>
+<body>
+<aside id="side"><noscript><a href="index.html">Course home</a></noscript></aside>
+<script src="nav.js?v=5"></script>
+
+<main>
+<header class="band plane">
+<h1>The system’s parts, and how a change moves between them</h1>
+<p>The last chapter described four jobs. This one gives each part its real name and shows where everything is stored. Read <a href="kafka.html">Kafka from zero</a> and <a href="tools.html">Other tools you’ll meet</a> first.</p>
+</header>
+
+<section class="band" id="diagram">
+<h2>The whole system</h2>
+<p>Press Next to follow one change, or press any box to read about it.</p>
+<div class="pick"><button type="button" id="back">Back</button><button type="button" id="next">Next</button><button type="button" id="all">Show everything</button></div>
+<div aria-live="polite" class="said"><h3 id="d-title"></h3><p id="d-text"></p></div>
+<div class="wrap arch-wrap">
+<svg class="arch" id="arch" viewBox="0 0 1090 790" role="img" aria-labelledby="arch-t">
+<title id="arch-t">Diagram: CMS, Kafka, our service with four parts, the database, S3, CloudFront and partners, joined by eleven numbered steps</title>
+<defs><marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="tip"/></marker></defs>
+<rect class="frame" x="460" y="16" width="360" height="760"/>
+<text class="frame-t" x="476" y="44">Our service: one Go program</text>
+<g id="lines"></g>
+<g id="boxes"></g>
+</svg>
+</div>
+<p class="note" style="margin-top:14px">On a small screen, scroll the diagram sideways. Based on the code as it was on 16 December 2026.</p>
+</section>
+
+<section class="band plane" id="steps">
+<h2>The same journey in words</h2>
+<ol class="journey">
+<li><b>The CMS writes a message.</b> An editor saves a change, and the CMS puts a message on a Kafka topic for changes.</li>
+<li><b>The listener reads it.</b> The message is in a compact format called Avro. A separate server, the schema registry, tells the listener how to read it.</li>
+<li><b>The listener saves the title.</b> If the change is newer than our copy, it is saved in the database.</li>
+<li><b>A round starts.</b> On a timetable, a scheduled job asks the database what changed since the last round, with some overlap.</li>
+<li><b>The round hands over the changes.</b> It adds related titles, such as an episode’s season and show, and groups them in batches.</li>
+<li><b>The adapter writes an update file.</b> Each partner’s adapter writes the changes in that partner’s format and saves the file in S3.</li>
+<li><b>The adapter leaves a note.</b> It writes a Kafka message saying which update file belongs to which catalogue file.</li>
+<li><b>The merger reads the note.</b> Notes about the same catalogue file are gathered and applied oldest first.</li>
+<li><b>The merger updates the catalogue.</b> It downloads the full file and the update file, applies the change, tidies the result and uploads it.</li>
+<li><b>CloudFront serves the file.</b> Amazon’s delivery network gives out the catalogue file from S3.</li>
+<li><b>The partner downloads it.</b> Each partner has its own address and must give a username and password.</li>
+</ol>
+</section>
+
+<section class="band" id="inside">
+<h2>One program doing four things at once</h2>
+<p>All four parts in the middle of the diagram are one Go program. When it starts, it runs them side by side:</p>
+<div class="wrap"><table class="stack">
+<thead><tr><th>Part</th><th>What starts it</th><th>Job from chapter 4</th></tr></thead>
+<tbody>
+<tr><th>Listener</th><td data-l="Started by">A new message about a change</td><td data-l="Job">Listen and Remember</td></tr>
+<tr><th>Scheduled round</th><td data-l="Started by">The clock</td><td data-l="Job">Translate, by calling the adapters</td></tr>
+<tr><th>Merger</th><td data-l="Started by">A new “apply this” note</td><td data-l="Job">Merge</td></tr>
+<tr><th>Web door</th><td data-l="Started by">A person or a monitoring tool</td><td data-l="Job">None; it is for checks and manual work</td></tr>
+</tbody></table></div>
+<p style="margin-top:24px">Each part can be switched on or off in the settings. That’s how you can run only one part on your own computer.</p>
+<h3 style="margin-top:36px">Why the program sends notes to itself</h3>
+<p>Steps 7 and 8 look odd: the program writes a Kafka message and then reads it back. The code suggests two reasons:</p>
+<div class="cols">
+<div><h3>Order</h3><p>Notes for the same catalogue file are applied one at a time, oldest first, so a newer change is never overwritten by an older one.</p></div>
+<div><h3>Less work</h3><p>Several waiting notes for the same file are combined, so the big file is downloaded and uploaded once instead of many times.</p></div>
+</div>
+<p class="note" style="margin-top:20px">These reasons are our reading of the code. Ask the team whether there were others.</p>
+</section>
+
+<section class="band plane" id="storage">
+<h2>Where everything is kept</h2>
+<div class="wrap"><table class="stack">
+<thead><tr><th>What</th><th>Where</th><th>For how long</th></tr></thead>
+<tbody>
+<tr><th>News about changes</th><td data-l="Where">Kafka, change topics</td><td data-l="How long">Until Kafka deletes old messages</td></tr>
+<tr><th>The latest version of each title</th><td data-l="Where">The database</td><td data-l="How long">Kept and updated</td></tr>
+<tr><th>Small update files</th><td data-l="Where">S3, a bucket for short-lived files</td><td data-l="How long">Needed only until they are merged</td></tr>
+<tr><th>“Apply this” notes</th><td data-l="Where">Kafka, the notes topic</td><td data-l="How long">Until Kafka deletes old messages</td></tr>
+<tr><th>Full catalogue files</th><td data-l="Where">S3, the catalogue bucket</td><td data-l="How long">Kept, and replaced on each update</td></tr>
+</tbody></table></div>
+<p class="note" style="margin-top:14px">The exact deletion rules for Kafka and the short-lived bucket aren’t in the parts of the code we read.</p>
+</section>
+
+<section class="band" id="doors">
+<h2>The doors for people</h2>
+<p>The web door is a small web server inside the program. Nobody needs it for normal work, but it helps people check and fix things.</p>
+<dl>
+<dt>Health check</dt><dd>Answers “are you alive?”. The platform that runs the program asks this regularly and restarts it if there is no answer.</dd>
+<dt>Feed refresh</dt><dd>Sends one partner’s catalogue for one market again. Useful after a fix.</dd>
+<dt>Metrics</dt><dd>Numbers about the program, such as how many updates failed. Dashboards and alerts read them from a separate port.</dd>
+<dt>Run a round now</dt><dd>Starts a scheduled round straight away instead of waiting. It exists only in test environments and needs a password.</dd>
+</dl>
+</section>
+
+<section class="band plane" id="extras">
+<h2>Things the diagram leaves out</h2>
+<details><summary>An instant path</summary><p>The code can also send a change to a partner as soon as the listener hears about it, without waiting for a round. Ask the team which partners, if any, use it today.</p></details>
+<details><summary>A different route for some partners</summary><p>Not every partner downloads through CloudFront. For at least one, the catalogue file is written to another S3 location instead. Ask the team how each partner receives its catalogue.</p></details>
+<details><summary>Quality checks</summary><p>A separate check reads a published catalogue twice a day, tests it against a list of rules and posts the result in the team’s chat.</p></details>
+<details><summary>The setup of the cloud parts</summary><p>The buckets, the database, CloudFront and its firewall are described in Terraform files in the repo.</p></details>
+</section>
+
+<section class="band" id="check">
+<h2>Check yourself</h2>
+<details><summary>Which two parts read from Kafka, and from which topics?</summary><p>The listener reads the change topics, and the merger reads the notes topic.</p></details>
+<details><summary>The database is down for an hour. What stops?</summary><p>The listener can’t save changes, and the rounds can’t find them. The catalogue files already in S3 can still be downloaded by partners.</p></details>
+<details><summary>A partner says its download fails with “unauthorized”. Which part do you look at?</summary><p>CloudFront, which checks the partner’s username and password, rather than the program.</p></details>
+<details><summary>Why is the update file saved in S3 instead of being put in the Kafka note?</summary><p>The note only says where the file is. Kafka works best with small messages, and an update file can be large.</p></details>
+<h3 style="margin-top:40px">Questions to take to your team</h3>
+<ul>
+<li>How does each partner receive its catalogue?</li>
+<li>Is the instant path used for any partner?</li>
+<li>How long are Kafka messages and short-lived update files kept?</li>
+<li>Where are the dashboards and alerts for this service?</li>
+</ul>
+</section>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+// boxes: id, x, y, width, name, note, explanation
+const B=[
+["cms",20,60,170,"CMS","Where editors work","The content management system. Editors change titles, pictures and dates here. It isn’t part of our service."],
+["reg",20,200,170,"Schema registry","Explains formats","Messages from the CMS are in Avro, a compact format. This server tells the listener how to read each one."],
+["ka",250,60,170,"Kafka","Change topics","Topics where the CMS writes a message for every change. Our listener reads them."],
+["kb",250,460,170,"Kafka","Notes topic","A topic for “apply this update” notes. Our program writes them and reads them back."],
+["listen",490,70,300,"Listener","Reads changes, saves new ones","Reads each change message, ignores ones we don’t need or that are older than our copy, and saves the rest in the database."],
+["round",490,200,300,"Scheduled round","Runs on a timetable","Asks the database what changed recently, adds related titles and passes them to the adapters."],
+["trans",490,330,300,"Adapters","One for each partner","Write the changes in each partner’s format, save an update file in S3 and leave a note on Kafka."],
+["merge",490,460,300,"Merger","Updates catalogue files","Reads the notes, downloads the full catalogue and the update file, applies the change and uploads the new catalogue."],
+["web",490,660,300,"Web door","Checks and manual work","A small web server for health checks, metrics and re-sending a catalogue."],
+["db",870,70,200,"Database","DocumentDB","Holds the latest version of each title in each market."],
+["s3u",870,330,200,"S3","Update files","Short-lived files with only the titles that changed."],
+["s3c",870,460,200,"S3","Catalogue files","The full catalogue for each partner. This is what partners download."],
+["cf",870,580,200,"CloudFront","Hands out files","Amazon’s delivery network. It checks each partner’s username and password, then serves the catalogue file from S3."],
+["part",870,700,200,"Partners","Download catalogues","The partners’ own systems, which download the catalogue and update their apps."]];
+// lines: step, path, label x, label y
+const L=[
+[1,"M190 95H248",219,95],[2,"M420 95H488",455,95],[2,"M490 125C380 125 300 235 192 235",0,0,"dash"],
+[3,"M790 105H868",830,105],[4,"M970 140V235H792",970,190],[5,"M640 270V328",640,299],
+[6,"M790 365H868",830,365],[7,"M490 380H450V480H422",450,430],[8,"M420 515H488",455,515],
+[9,"M870 380H830V480H792",830,430],[9,"M790 515H868",830,515],[10,"M970 530V578",970,554],[11,"M970 650V698",970,674]];
+const steps=[
+["The whole system","Each numbered line is one step. Press Next to follow a change from the CMS to a partner.",[],[]],
+["1. The CMS writes a message","An editor fixes a title. The CMS writes a message about it on a Kafka change topic.",["cms","ka"],[1]],
+["2. The listener reads it","The listener reads the message. It asks the schema registry how to read the Avro format.",["ka","listen","reg"],[2]],
+["3. The listener saves the title","The change is newer than our copy, so the listener saves it in the database.",["listen","db"],[3]],
+["4. A round starts","On its timetable, the scheduled round asks the database what changed since the last round.",["db","round"],[4]],
+["5. The round hands over the changes","It adds related titles, such as the show an episode belongs to, and passes everything to each partner’s adapter.",["round","trans"],[5]],
+["6. The adapter writes an update file","The adapter writes the changes in the partner’s format and saves a small update file in S3.",["trans","s3u"],[6]],
+["7. The adapter leaves a note","It writes a note on Kafka: apply this update file to that catalogue file.",["trans","kb"],[7]],
+["8. The merger reads the note","Notes for the same catalogue file are gathered and applied oldest first.",["kb","merge"],[8]],
+["9. The merger updates the catalogue","It reads the update file and the full catalogue, applies the change, tidies the file and uploads it again.",["s3u","merge","s3c"],[9]],
+["10. CloudFront serves the file","CloudFront gives out the catalogue file stored in S3.",["s3c","cf"],[10]],
+["11. The partner downloads it","The partner gives its username and password, downloads the catalogue and updates its app.",["cf","part"],[11]]];
+$("lines").innerHTML=L.map(([n,d,x,y,dash])=>`<g class="ln" data-s="${n}"><path d="${d}" marker-end="url(#tip)"${dash?' class="dash"':""}/>${x?`<circle cx="${x}" cy="${y}" r="13"/><text x="${x}" y="${y+5}">${n}</text>`:""}</g>`).join("");
+$("boxes").innerHTML=B.map(([id,x,y,w,n,s])=>`<g class="bx" data-b="${id}" tabindex="0" role="button" aria-label="${n}: ${s}"><rect x="${x}" y="${y}" width="${w}" height="70"/><text x="${x+14}" y="${y+30}" class="n">${n}</text><text x="${x+14}" y="${y+54}" class="s">${s}</text></g>`).join("");
+let at=0;
+const show=(title,text,on,ln)=>{
+ $("d-title").textContent=title;$("d-text").textContent=text;
+ const dim=on.length>0;
+ $("arch").classList.toggle("focus",dim);
+ for(const g of document.querySelectorAll(".bx"))g.classList.toggle("on",on.includes(g.dataset.b));
+ for(const g of document.querySelectorAll(".ln"))g.classList.toggle("on",ln.includes(+g.dataset.s));
+};
+const step=i=>{at=i;show(...steps[i]);$("back").disabled=at===0;$("next").textContent=at===steps.length-1?"Start again":"Next"};
+$("next").onclick=()=>step((at+1)%steps.length);
+$("back").onclick=()=>{if(at)step(at-1)};
+$("all").onclick=()=>step(0);
+const pickBox=g=>{const b=B.find(x=>x[0]===g.dataset.b);show(b[4]+": "+b[5],b[6],[b[0]],[])};
+$("boxes").onclick=e=>{const g=e.target.closest(".bx");if(g)pickBox(g)};
+$("boxes").onkeydown=e=>{const g=e.target.closest(".bx");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();pickBox(g)}};
+step(0);
+}
+</script>
+</body>
+</html>
