@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kafka from zero</title>
+<meta name="description" content="Kafka explained for someone who has never used it, with an interactive example and a short exercise.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css?v=5">
+</head>
+<body>
+<aside id="side"><noscript><a href="index.html">Course home</a></noscript></aside>
+<script src="nav.js?v=3"></script>
+
+<main>
+<header class="band plane">
+<h1>Kafka lets programs leave messages for each other</h1>
+<p>Our system uses Kafka to hear about changes, so learn this before reading how the system works. You don’t need any experience with it. Read in order, and try the example as you go.</p>
+</header>
+
+<section class="band" id="problem">
+<h2>Start with the problem</h2>
+<p>An editor changes a show’s title. Three other programs need to know: search, the website and the syndication system.</p>
+<p>The simple way is for the editing tool to call each one, like making three phone calls. That causes trouble:</p>
+<div class="cols">
+<div><h3>Someone doesn’t answer</h3><p>If search is down for five minutes, it misses the news.</p></div>
+<div><h3>Someone is slow</h3><p>The editing tool has to wait for the slowest program.</p></div>
+<div><h3>Someone new joins</h3><p>For each new program, the editing tool’s code has to change.</p></div>
+</div>
+<p style="margin-top:28px">Now imagine a noticeboard. The editing tool pins one note and carries on. Each program reads the board when it is ready. <strong>Kafka is that noticeboard.</strong></p>
+</section>
+
+<section class="band plane" id="picture">
+<h2>The basic picture</h2>
+<div class="flow">
+<div><h3>Producer</h3><p>A program that writes messages. Here, the editing tool.</p></div>
+<div class="main"><h3>Topic</h3><p>A named list of messages, kept in the order they arrived. Here, “show changes”.</p></div>
+<div><h3>Consumer</h3><p>A program that reads messages. Here, the syndication system.</p></div>
+</div>
+<p style="margin-top:28px">The producer doesn’t know who reads its messages. The consumer doesn’t need to be running when a message is written. The topic sits between them.</p>
+<p>The Kafka server that stores topics is called a <strong>broker</strong>. Real setups use several brokers, so that one can fail without stopping everything.</p>
+</section>
+
+<section class="band" id="message">
+<h2>What is inside a message</h2>
+<div class="wrap"><table class="stack">
+<thead><tr><th>Part</th><th>What it is</th><th>Example</th></tr></thead>
+<tbody>
+<tr><th>Key</th><td>What the message is about</td><td data-l="Example">show-101</td></tr>
+<tr><th>Value</th><td>The news itself</td><td data-l="Example">The title is now “Monsoon Express”</td></tr>
+<tr><th>Time</th><td>When it was written</td><td data-l="Example">10:05 today</td></tr>
+</tbody></table></div>
+<p style="margin-top:24px">The key is optional, but it matters. You will see why in the section on partitions.</p>
+</section>
+
+<section class="band plane" id="try">
+<h2>Try it: write and read</h2>
+<p>Write a few messages. Then let each reader read, at different speeds.</p>
+<div class="pick"><button type="button" id="send">Write a message</button><button type="button" id="read-a">Syndication reads one</button><button type="button" id="read-b">Search reads one</button><button type="button" id="reset">Start again</button></div>
+<h3>Topic: show changes</h3>
+<ol class="log" id="log" start="0"></ol>
+<div class="cols" style="margin-top:20px">
+<div><h3>Syndication</h3><p id="pos-a"></p></div>
+<div><h3>Search</h3><p id="pos-b"></p></div>
+</div>
+<p id="said" aria-live="polite" style="margin-top:24px"></p>
+<h3 style="margin-top:28px">Three things to notice</h3>
+<ul>
+<li><strong>Reading doesn’t remove a message.</strong> Both readers can read the same one.</li>
+<li><strong>Each reader has its own bookmark.</strong> A slow reader doesn’t hold up a fast one.</li>
+<li><strong>Every message has a number, starting at 0.</strong> This number is called its <strong>offset</strong>. A bookmark is the offset to read next.</li>
+</ul>
+<p>Messages don’t stay forever. Kafka deletes old ones after a set time, or when the topic reaches a set size. A reader that stays away too long can miss some.</p>
+</section>
+
+<section class="band" id="groups">
+<h2>Sharing the work: consumer groups</h2>
+<p>Sometimes one reader can’t keep up. You can run several copies of the same program and put them in one <strong>consumer group</strong>. Kafka splits the messages between them.</p>
+<div class="cols">
+<div><h3>Same group: share the work</h3><p>Two copies of syndication are in one group. Each message normally goes to one of them, like two cashiers serving one queue.</p></div>
+<div><h3>Different groups: each gets everything</h3><p>Syndication and search are in different groups. Each group gets every message, like two people with their own copy of a newspaper.</p></div>
+</div>
+<p style="margin-top:28px">The bookmark belongs to the group. If one copy stops, another copy in the group carries on from the saved bookmark.</p>
+</section>
+
+<section class="band plane" id="partitions">
+<h2>Keeping order: partitions and keys</h2>
+<p>To share the work, Kafka splits a topic into lanes called <strong>partitions</strong>. Each partition is read by only one member of a group at a time, like one cashier per queue.</p>
+<p>There is a catch: <strong>order is kept inside a partition, but not across partitions.</strong> If two edits to the same show went to different partitions, the older one could be handled last.</p>
+<p>The key solves this. Messages with the same key go to the same partition, so they stay in order:</p>
+<div class="wrap"><table class="stack">
+<thead><tr><th>Partition</th><th>First</th><th>Second</th><th>Third</th><th>Read by</th></tr></thead>
+<tbody>
+<tr><th>Partition 0</th><td data-l="First">show-101: new title</td><td data-l="Second">show-101: new poster</td><td data-l="Third">show-205: new title</td><td data-l="Read by">Copy 1</td></tr>
+<tr><th>Partition 1</th><td data-l="First">show-150: new date</td><td data-l="Second">show-150: new title</td><td data-l="Third">show-312: new poster</td><td data-l="Read by">Copy 2</td></tr>
+</tbody></table></div>
+<p style="margin-top:24px">Both edits to show-101 are in partition 0, in the right order. A partition can hold many different keys.</p>
+<p class="note">Each partition has its own offsets, so both start at 0. The same-key rule holds while the number of partitions stays the same.</p>
+</section>
+
+<section class="band" id="problems">
+<h2>What happens when something goes wrong</h2>
+<details open><summary>The reader is switched off for an hour</summary><p>The messages wait in the topic. When the reader returns, it continues from its bookmark.</p></details>
+<details><summary>The reader crashes halfway through a message</summary><p>It depends on when the bookmark was saved. If the bookmark is saved after the work, the message is read again, so the work may happen twice. If it is saved before the work, the message may be skipped. Many systems choose the first and make sure that doing the work twice is harmless.</p></details>
+<details><summary>The reader is slower than the writer</summary><p>Unread messages pile up. The number waiting is called <strong>lag</strong>. Teams watch it, because growing lag means the reader is falling behind.</p></details>
+<details><summary>A brand new group starts reading</summary><p>It has no bookmark yet. A setting decides whether it starts with the oldest message or only with new ones. This is a common reason for “I sent a message but nothing arrived”.</p></details>
+</section>
+
+<section class="band plane" id="ours">
+<h2>Where our system uses it</h2>
+<p>You will meet Kafka twice in the next chapter:</p>
+<div class="cols">
+<div><h3>To hear about changes</h3><p>The editing tool writes “this title changed”. Our system reads it. This is the start of the journey.</p></div>
+<div><h3>To give itself work</h3><p>One part of our system writes “please apply this update”. Another part reads it and updates the partner’s file. Here, our system is both the producer and the consumer.</p></div>
+</div>
+</section>
+
+<section class="band" id="hands-on">
+<h2>Run it on your own computer</h2>
+<p>This takes about 10 minutes. You need <a href="https://www.docker.com/products/docker-desktop/">Docker Desktop</a>, a tool that runs ready-made software without a separate install. Open it first. Everything here stays on your computer.</p>
+<h3>1. Start Kafka</h3>
+<pre><code>docker run -d --name kafka -p 9092:9092 apache/kafka:3.9.1</code></pre>
+<h3>2. Create a topic</h3>
+<p>If this fails, Kafka may still be starting. Wait 10 seconds and try again.</p>
+<pre><code>docker exec kafka /opt/kafka/bin/kafka-topics.sh \
+  --bootstrap-server localhost:9092 \
+  --create --topic show-changes</code></pre>
+<h3>3. Start a reader</h3>
+<p>It will look as if nothing is happening. It is waiting for messages.</p>
+<pre><code>docker exec -it kafka /opt/kafka/bin/kafka-console-consumer.sh \
+  --bootstrap-server localhost:9092 \
+  --topic show-changes --group syndication</code></pre>
+<h3>4. Write messages</h3>
+<p>Open a second terminal window and run this. Type a line and press Enter. It should appear in the first window.</p>
+<pre><code>docker exec -it kafka /opt/kafka/bin/kafka-console-producer.sh \
+  --bootstrap-server localhost:9092 \
+  --topic show-changes</code></pre>
+<h3>5. See the bookmark work</h3>
+<p>Press Ctrl+C in the reader’s window. Write two more messages in the other window. Now look at the group:</p>
+<pre><code>docker exec kafka /opt/kafka/bin/kafka-consumer-groups.sh \
+  --bootstrap-server localhost:9092 \
+  --describe --group syndication</code></pre>
+<p>It says the group has no active members. That is expected, because you stopped the reader. The LAG column should say 2. Run the command from step 3 again, and the two waiting messages arrive.</p>
+<h3>6. Clean up</h3>
+<p>Press Ctrl+C in both windows. This removes the practice Kafka and its messages:</p>
+<pre><code>docker rm -f kafka</code></pre>
+</section>
+
+<section class="band plane" id="words">
+<h2>Words to remember</h2>
+<dl>
+<dt>Message</dt><dd>One piece of news. Kafka’s own documents also call it an event or a record.</dd>
+<dt>Topic</dt><dd>A named list of messages about one kind of thing.</dd>
+<dt>Producer</dt><dd>A program that writes messages.</dd>
+<dt>Consumer</dt><dd>A program that reads messages.</dd>
+<dt>Broker</dt><dd>A Kafka server that stores topics.</dd>
+<dt>Partition</dt><dd>One lane of a topic. Order is kept inside it.</dd>
+<dt>Key</dt><dd>A label that keeps related messages in the same partition.</dd>
+<dt>Offset</dt><dd>A message’s number inside its partition.</dd>
+<dt>Consumer group</dt><dd>Consumers that share the work and the bookmarks.</dd>
+<dt>Commit</dt><dd>To save a group’s bookmark.</dd>
+<dt>Lag</dt><dd>How many messages a group still has to read.</dd>
+</dl>
+</section>
+
+<section class="band" id="check">
+<h2>Check yourself</h2>
+<details><summary>Search reads a message. Can syndication still read it?</summary><p>Yes. They are in different groups, and reading doesn’t remove a message.</p></details>
+<details><summary>A topic has two partitions, and a group has three copies of a program. What does the third copy do?</summary><p>Nothing. Each partition is read by one member of the group, so the third copy waits. It can take over if another copy stops.</p></details>
+<details><summary>Why use the show’s ID as the key?</summary><p>All changes to one show then go to the same partition and are read in order.</p></details>
+<details><summary>You start a reader after sending a message, and nothing appears. Is Kafka broken?</summary><p>Probably not. The reader may be new and set to read only messages that arrive after it starts.</p></details>
+<p style="margin-top:28px">Ready? Go to <a href="repo.html">How the system works</a>.</p>
+</section>
+
+<section class="band plane" id="sources">
+<h2>Sources</h2>
+<p>Checked on 20 December 2026. The show and its messages are invented.</p>
+<ul>
+<li><a href="https://kafka.apache.org/39/getting-started/introduction/">Apache Kafka 3.9: introduction</a></li>
+<li><a href="https://kafka.apache.org/39/getting-started/quickstart/">Apache Kafka 3.9: quickstart</a></li>
+<li><a href="https://kafka.apache.org/documentation/">Apache Kafka: full documentation</a></li>
+</ul>
+</section>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const news=["New title","New poster","New start date","New summary","New age rating","New end date","New cast list","New trailer"];
+let sent,pos;
+const draw=said=>{
+ $("log").innerHTML=news.slice(0,sent).map((t,i)=>`<li><b>${i}</b>${t}<small>${[["a","Syndication"],["b","Search"]].filter(([k])=>pos[k]>i).map(x=>"Read by "+x[1]).join("<br>")||"Not read yet"}</small></li>`).join("")||"<li class=\"empty\">The topic is empty</li>";
+ for(const k of ["a","b"]){
+  const w=sent-pos[k];
+  $("pos-"+k).textContent=`Bookmark: ${pos[k]}. ${w?w+(w===1?" message":" messages")+" waiting.":"Nothing waiting."}`;
+ }
+ $("send").disabled=sent===news.length;
+ $("said").textContent=said;
+};
+const read=(k,name)=>()=>{
+ if(pos[k]>=sent)return draw(`${name} has nothing new to read. It waits for the next message.`);
+ const i=pos[k]++;
+ draw(`${name} read message ${i}, “${news[i]}”. The message is still in the topic.`);
+};
+$("send").onclick=()=>{const i=sent++;draw(`Message ${i} was added to the end of the topic.`+(sent===news.length?" That is all for this example.":""))};
+$("read-a").onclick=read("a","Syndication");$("read-b").onclick=read("b","Search");
+const reset=said=>{sent=0;pos={a:0,b:0};draw(said)};
+$("reset").onclick=()=>reset("The topic is empty again.");
+reset("Write a message to begin.");
+}
+</script>
+</body>
+</html>

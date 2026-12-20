@@ -8,11 +8,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 <aside id="side"><noscript><a href="index.html">Course home</a></noscript></aside>
-<script src="nav.js?v=2"></script>
+<script src="nav.js?v=3"></script>
 
 <main>
 <header class="band plane">
@@ -63,7 +63,7 @@
 
 <section class="band" id="listen">
 <h2>Job 1: Listen</h2>
-<p>The CMS doesn’t call our system directly. It puts a message on a shared stream, and our system reads each message as it arrives. Think of a noticeboard: one team pins a note, and other teams read it when they are ready. The tool that runs this stream is called <strong>Kafka</strong>.</p>
+<p>The CMS doesn’t call our system directly. It puts a message on a shared stream, and our system reads each message as it arrives. Think of a noticeboard: one team pins a note, and other teams read it when they are ready. The tool that runs this stream is called <strong>Kafka</strong>. If that is new to you, read <a href="kafka.html">Kafka from zero</a> first.</p>
 <p>A message says which title changed and carries its details. The system then asks three questions before accepting it:</p>
 <div class="wrap"><table class="stack">
 <thead><tr><th>Question</th><th>Example</th><th>If the answer is no</th></tr></thead>

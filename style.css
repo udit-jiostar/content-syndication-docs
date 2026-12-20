@@ -96,3 +96,9 @@ button:disabled{opacity:.45;cursor:default}
 @media(min-width:861px){ol.steps.four{grid-template-columns:repeat(4,minmax(0,1fr))}}
 #jobs .steps li{background:var(--plane)}
 @media(max-width:860px){.flow,.places{grid-template-columns:minmax(0,1fr)}.flow>*+*::before,.places li+li::before{content:"↓";right:auto;left:0;width:100%;top:-20px}}
+/* chapter on Kafka: the message list and commands */
+.log{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.log li{border:2px solid var(--ink);background:var(--bg);padding:10px 12px;line-height:1.35}
+.log b,.log small{display:block}.log .empty{grid-column:1/-1;border-style:dashed;color:var(--soft)}
+pre{margin:0 0 24px;padding:14px 16px;border:1px solid var(--line);background:var(--plane);white-space:pre-wrap;overflow-wrap:anywhere;font:.88rem/1.5 ui-monospace,Menlo,Consolas,monospace}
+@media(max-width:860px){.log{grid-template-columns:repeat(2,minmax(0,1fr))}}

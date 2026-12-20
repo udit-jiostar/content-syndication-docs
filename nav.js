@@ -13,7 +13,20 @@ const chapters = [
     ["words", "Glossary"],
     ["check", "Check yourself"],
     ["sources", "Sources"]] },
-  { title: "2. How the system works", file: "repo.html", sections: [
+  { title: "2. Kafka from zero", file: "kafka.html", sections: [
+    ["problem", "The problem"],
+    ["picture", "The basic picture"],
+    ["message", "Inside a message"],
+    ["try", "Try it"],
+    ["groups", "Consumer groups"],
+    ["partitions", "Partitions and keys"],
+    ["problems", "When things go wrong"],
+    ["ours", "In our system"],
+    ["hands-on", "Run it yourself"],
+    ["words", "Words"],
+    ["check", "Check yourself"],
+    ["sources", "Sources"]] },
+  { title: "3. How the system works", file: "repo.html", sections: [
     ["problem", "The problem"],
     ["picture", "The big picture"],
     ["jobs", "Four jobs"],
