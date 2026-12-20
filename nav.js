@@ -26,7 +26,16 @@ const chapters = [
     ["words", "Words"],
     ["check", "Check yourself"],
     ["sources", "Sources"]] },
-  { title: "3. How the system works", file: "repo.html", sections: [
+  { title: "3. Other tools you’ll meet", file: "tools.html", sections: [
+    ["map", "How they fit together"],
+    ["database", "The database"],
+    ["xml", "XML"],
+    ["s3", "S3"],
+    ["hands-on", "Try XML yourself"],
+    ["later", "Ignore for now"],
+    ["check", "Check yourself"],
+    ["sources", "Sources"]] },
+  { title: "4. How the system works", file: "repo.html", sections: [
     ["problem", "The problem"],
     ["picture", "The big picture"],
     ["jobs", "Four jobs"],

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Other tools you’ll meet</title>
+<meta name="description" content="A beginner's introduction to the database, XML and S3, the other tools behind a content syndication system.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css?v=6">
+</head>
+<body>
+<aside id="side"><noscript><a href="index.html">Course home</a></noscript></aside>
+<script src="nav.js?v=4"></script>
+
+<main>
+<header class="band plane">
+<h1>Three more tools: a database, XML and S3</h1>
+<p>Kafka carries the news. These three tools remember it, write it down and store the result. You only need the basics of each, and this page covers them.</p>
+</header>
+
+<section class="band" id="map">
+<h2>How the tools fit together</h2>
+<p>When a title changes, the change passes through each tool in turn:</p>
+<ul class="places">
+<li><b>Kafka</b>“This title just changed.”</li>
+<li><b>Database</b>“Here is how every title looks now.”</li>
+<li><b>XML</b>“Here is the title, written for a partner.”</li>
+<li><b>S3</b>“Here is the file, ready to collect.”</li>
+</ul>
+<p style="margin-top:28px">Each tool has one main job. If you mix them up later, come back to this picture.</p>
+</section>
+
+<section class="band plane" id="database">
+<h2>The database: our memory</h2>
+<p>A database stores information so that programs can find it again quickly. Ours keeps one record for each title in each market.</p>
+<p>It is called <strong>Amazon DocumentDB</strong>. Programs talk to it in the same way as a popular database called <strong>MongoDB</strong>, so you will hear both names. To learn the basics, use MongoDB guides.</p>
+<h3 style="margin-top:28px">A record is a document</h3>
+<p>Each record is a <strong>document</strong>: a set of names and values. A group of documents is a <strong>collection</strong>, like a folder of cards.</p>
+<pre><code>{
+  "contentId": "101",
+  "market": "Market A",
+  "title": "Monsoon Express",
+  "genre": ["Drama"],
+  "changed": "10:05"
+}</code></pre>
+<p>Documents in one collection don’t all need the same details. A film can have a length, while a cricket match can have two teams.</p>
+<h3 style="margin-top:28px">Try it: save and find</h3>
+<p>Here is a small collection. Save some changes, then ask what changed after 10:00.</p>
+<div class="pick"><button type="button" id="save-101">Save a fix to show 101</button><button type="button" id="save-300">Save show 300</button><button type="button" id="find" aria-pressed="false">Find changes after 10:00</button><button type="button" id="db-reset">Start again</button></div>
+<div class="wrap"><table class="stack">
+<thead><tr><th>Content ID</th><th>Title</th><th>Changed</th></tr></thead>
+<tbody id="rows"></tbody></table></div>
+<p id="db-said" aria-live="polite" style="margin-top:20px"></p>
+<p>Saving show 101 updates its document, because it already exists. Saving show 300 the first time adds a document, because it doesn’t. Doing whichever one is needed is called an <strong>upsert</strong>, from “update” and “insert”.</p>
+<h3 style="margin-top:28px">Why not just use Kafka?</h3>
+<p>Kafka is good at “give me the next message”. It isn’t made for “give me show 101” or “give me everything that changed since 10:00”. It also deletes old messages after a while.</p>
+</section>
+
+<section class="band" id="xml">
+<h2>XML: the language of the catalogue</h2>
+<p>XML is a way to write information in a text file, so that both people and programs can read it. Our partners’ catalogues are XML files.</p>
+<p>Think of labelled boxes. Each box has a label at the start and the end, and boxes can sit inside other boxes.</p>
+<h3 style="margin-top:28px">Try it: read one entry</h3>
+<p>Press a button to see that part in the entry.</p>
+<div class="pick" id="parts"></div>
+<pre class="xml"><code><span data-p="parent">&lt;show <span data-p="attribute">id="101"</span>&gt;</span>
+  <span data-p="element">&lt;title <span data-p="attribute">language="en"</span>&gt;<span data-p="value">Monsoon Express</span>&lt;/title&gt;</span>
+  <span data-p="element">&lt;genre&gt;<span data-p="value">Drama</span>&lt;/genre&gt;</span>
+  <span data-p="element">&lt;rating&gt;<span data-p="value">U</span>&lt;/rating&gt;</span>
+<span data-p="parent">&lt;/show&gt;</span></code></pre>
+<p id="xml-said" aria-live="polite"></p>
+<h3 style="margin-top:28px">Two rules that catch beginners</h3>
+<div class="cols">
+<div><h3>Close every box</h3><p>If you open <code>&lt;title&gt;</code>, you must close it with <code>&lt;/title&gt;</code>. One missing end label makes the whole file invalid.</p></div>
+<div><h3>Some characters need a code</h3><p>Write <code>&amp;amp;</code> for &amp; and <code>&amp;lt;</code> for &lt;. So “Tom &amp; Jerry” becomes <code>Tom &amp;amp; Jerry</code>.</p></div>
+</div>
+<p style="margin-top:28px">Programs usually write XML for us and follow these rules. But each partner also has its own rules about which boxes it expects. Those are in the partner’s own guide.</p>
+</section>
+
+<section class="band plane" id="s3">
+<h2>S3: the storage room</h2>
+<p><strong>Amazon S3</strong> stores files on the internet. Programs use it much as you use Google Drive: they upload files and download them again.</p>
+<dl>
+<dt>Bucket</dt><dd>A named container for files, like one storage room.</dd>
+<dt>Object</dt><dd>A file in a bucket, with some details about it.</dd>
+<dt>Key</dt><dd>The object’s name in the bucket, such as <code>partner-a/catalogue.xml</code>. It looks like a folder path, but it is one long name.</dd>
+</dl>
+<h3 style="margin-top:40px">Our system keeps two kinds of file there</h3>
+<div class="cols">
+<div><h3>Small update files</h3><p>Only the titles that changed. They are used once, to update the catalogue.</p></div>
+<div><h3>Full catalogue files</h3><p>All the titles for a partner. This is the file the partner reads.</p></div>
+</div>
+<h3 style="margin-top:40px">How one title is changed in a big file</h3>
+<p>Our system doesn’t edit the file while it sits in S3. It replaces the whole file:</p>
+<div class="flow">
+<div><h3>Download</h3><p>Get the current catalogue file.</p></div>
+<div><h3>Change</h3><p>Replace one title and leave the rest alone.</p></div>
+<div><h3>Upload</h3><p>Save it under the same key, replacing the old file.</p></div>
+</div>
+<p style="margin-top:28px">This is why order matters. If two programs did this to the same file at the same moment, the second upload could wipe out the first one’s change.</p>
+</section>
+
+<section class="band" id="hands-on">
+<h2>Try XML on your Mac</h2>
+<p>This takes about five minutes. Macs already have a tool called <code>xmllint</code> that checks XML files.</p>
+<h3>1. Make a small file</h3>
+<pre><code>echo '&lt;show id="101"&gt;&lt;title&gt;Monsoon Express&lt;/title&gt;&lt;/show&gt;' &gt; ~/show.xml</code></pre>
+<h3>2. Check it</h3>
+<p>No message means the file is fine.</p>
+<pre><code>xmllint --noout ~/show.xml</code></pre>
+<h3>3. Print it neatly</h3>
+<pre><code>xmllint --format ~/show.xml</code></pre>
+<h3>4. Break it on purpose</h3>
+<p>This version forgets to close the title. Check it again and read the error. It tells you which label doesn’t match.</p>
+<pre><code>echo '&lt;show id="101"&gt;&lt;title&gt;Monsoon Express&lt;/show&gt;' &gt; ~/show.xml
+xmllint --noout ~/show.xml</code></pre>
+<h3>5. Clean up</h3>
+<pre><code>rm ~/show.xml</code></pre>
+</section>
+
+<section class="band plane" id="later">
+<h2>Names you can ignore for now</h2>
+<p>You will see these in the project. Knowing one line about each is enough to start.</p>
+<dl>
+<dt>Avro</dt><dd>A compact format for data. The messages about changed titles arrive in it, and the code already knows how to read them.</dd>
+<dt>Schema</dt><dd>A description of which details a message contains. Avro needs it to read the message.</dd>
+<dt>Terraform</dt><dd>A tool for describing cloud resources, such as buckets, in text files instead of setting them up by hand.</dd>
+<dt>CloudFront</dt><dd>Amazon’s delivery network. It gives out copies of files from places closer to whoever asks.</dd>
+</dl>
+</section>
+
+<section class="band" id="check">
+<h2>Check yourself</h2>
+<details><summary>You want to know the current title of show 101. Do you look in Kafka or the database?</summary><p>The database. Kafka holds the news about changes, while the database holds how each title looks now.</p></details>
+<details><summary>A change arrives for a title the database has never seen. What does an upsert do?</summary><p>It adds a new document. If the title were already there, it would update it.</p></details>
+<details><summary>A show is called “Salt &amp; Pepper”. What must change when you write it in XML?</summary><p>The &amp; must be written as <code>&amp;amp;</code>. Otherwise the file is invalid.</p></details>
+<details><summary>Why does fixing one title mean uploading a whole file?</summary><p>Because our system changes a catalogue by replacing the full file in S3.</p></details>
+<p style="margin-top:28px">Ready? Go to <a href="repo.html">How the system works</a>.</p>
+</section>
+
+<section class="band plane" id="sources">
+<h2>Sources</h2>
+<p>Checked on 21 December 2026. The shows, entries and file names are invented.</p>
+<ul>
+<li><a href="https://docs.aws.amazon.com/documentdb/latest/developerguide/what-is.html">AWS: what Amazon DocumentDB is</a></li>
+<li><a href="https://www.mongodb.com/docs/manual/core/document/">MongoDB: documents</a></li>
+<li><a href="https://www.mongodb.com/docs/manual/reference/method/db.collection.updateOne/">MongoDB: updating one document, with upsert</a></li>
+<li><a href="https://www.w3.org/TR/xml/">W3C: the XML standard</a></li>
+<li><a href="https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html">AWS: what Amazon S3 is</a></li>
+<li><a href="https://avro.apache.org/docs/">Apache Avro documentation</a></li>
+<li><a href="https://developer.hashicorp.com/terraform/intro">HashiCorp: introduction to Terraform</a></li>
+<li><a href="https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html">AWS: what Amazon CloudFront is</a></li>
+</ul>
+</section>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+// the small database
+let docs,finding;
+const draw=said=>{
+ const shown=docs.filter(d=>!finding||d.changed>"10:00");
+ $("rows").innerHTML=shown.map(d=>`<tr><th>${d.id}</th><td data-l="Title">${d.title}</td><td data-l="Changed">${d.changed}</td></tr>`).join("")||`<tr><td colspan="3">No documents match</td></tr>`;
+ $("find").setAttribute("aria-pressed",finding);
+ $("find").textContent=finding?"Show everything":"Find changes after 10:00";
+ $("db-said").textContent=said;
+};
+const save=(id,title,changed)=>()=>{
+ const old=docs.find(d=>d.id===id);
+ if(old)Object.assign(old,{title,changed});else docs.push({id,title,changed});
+ draw(old?`Show ${id} was already there, so its document was updated.`:`Show ${id} was new, so a document was added.`);
+};
+$("save-101").onclick=save("101","Monsoon Express","10:05");
+$("save-300").onclick=save("300","Salt & Pepper".replace("&","&amp;"),"10:20");
+$("find").onclick=()=>{finding=!finding;const n=docs.filter(d=>d.changed>"10:00").length;draw(finding?`${n} of ${docs.length} documents changed after 10:00.`:"Showing every document.")};
+const reset=said=>{finding=false;docs=[{id:"101",title:"Monsoon Expres",changed:"08:30"},{id:"205",title:"Night Market",changed:"09:15"}];draw(said)};
+$("db-reset").onclick=()=>reset("Back to the start.");
+reset("Two documents so far. Show 101 has a spelling mistake.");
+// the XML entry
+const parts={
+ element:["Element","One box, from its start label to its end label. The label is also called a tag."],
+ value:["Value","What is inside the box."],
+ attribute:["Attribute","A small extra detail written inside the start label."],
+ parent:["Parent","A box that holds other boxes. The title, genre and rating all belong to this show."]};
+$("parts").innerHTML=Object.entries(parts).map(([k,[n]])=>`<button type="button" data-k="${k}">${n}</button>`).join("");
+const pick=k=>{
+ for(const b of $("parts").children)b.setAttribute("aria-pressed",b.dataset.k===k);
+ for(const s of document.querySelectorAll(".xml [data-p]"))s.classList.toggle("on",s.dataset.p===k);
+ $("xml-said").innerHTML=`<strong>${parts[k][0]}:</strong> ${parts[k][1]}`;
+};
+$("parts").onclick=e=>{const b=e.target.closest("button");if(b)pick(b.dataset.k)};
+pick("element");
+}
+</script>
+</body>
+</html>

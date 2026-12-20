@@ -8,11 +8,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 <aside id="side"><noscript><a href="index.html">Course home</a></noscript></aside>
-<script src="nav.js?v=3"></script>
+<script src="nav.js?v=4"></script>
 
 <main>
 <header class="band plane">
@@ -110,7 +110,7 @@
 
 <section class="band plane" id="ours">
 <h2>Where our system uses it</h2>
-<p>You will meet Kafka twice in the next chapter:</p>
+<p>You will meet Kafka twice when you read how the system works:</p>
 <div class="cols">
 <div><h3>To hear about changes</h3><p>The editing tool writes “this title changed”. Our system reads it. This is the start of the journey.</p></div>
 <div><h3>To give itself work</h3><p>One part of our system writes “please apply this update”. Another part reads it and updates the partner’s file. Here, our system is both the producer and the consumer.</p></div>
@@ -171,7 +171,7 @@
 <details><summary>A topic has two partitions, and a group has three copies of a program. What does the third copy do?</summary><p>Nothing. Each partition is read by one member of the group, so the third copy waits. It can take over if another copy stops.</p></details>
 <details><summary>Why use the show’s ID as the key?</summary><p>All changes to one show then go to the same partition and are read in order.</p></details>
 <details><summary>You start a reader after sending a message, and nothing appears. Is Kafka broken?</summary><p>Probably not. The reader may be new and set to read only messages that arrive after it starts.</p></details>
-<p style="margin-top:28px">Ready? Go to <a href="repo.html">How the system works</a>.</p>
+<p style="margin-top:28px">Ready? Go to <a href="tools.html">Other tools you’ll meet</a>.</p>
 </section>
 
 <section class="band plane" id="sources">
